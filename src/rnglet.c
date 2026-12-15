@@ -226,3 +226,85 @@ int64_t random_int64_t(const int64_t min, const int64_t max)
 
     return (int64_t)(result - SIGN_BIT);
 }
+
+// GIMMICK FAMILY
+static int8_t days_in_month(
+    const int32_t year,
+    const int8_t month
+){
+    switch (month)
+    {
+        case 1:
+        case 3:
+        case 5:
+        case 7:
+        case 8:
+        case 10:
+        case 12:
+            return 31;
+
+        case 4:
+        case 6:
+        case 9:
+        case 11:
+            return 30;
+
+        case 2:
+            if ((year % 4 == 0 && year % 100 != 0) ||
+                (year % 400 == 0))
+                return 29;
+
+            return 28;
+
+        default:
+            return 0;
+    }
+}
+
+rnglet_date random_date(const rnglet_date min, const rnglet_date max)
+{
+    int32_t year = random_int32_t(min.year, max.year);
+    int8_t month;
+    int8_t day;
+
+    {
+        int8_t upper_limit = 12;
+        int8_t lower_limit = 1;
+
+        if (year == min.year && year == max.year)
+        {
+            upper_limit = max.month;
+            lower_limit = min.month;
+        }
+        else if (year == min.year)
+        {
+            lower_limit = min.month;
+        }
+        else if (year == max.year)
+        {
+            upper_limit = max.month;
+        }
+
+        month = random_int8_t(lower_limit, upper_limit);
+    }
+
+    {
+        int8_t lower_limit = 1;
+        int8_t upper_limit = days_in_month(year, month);
+
+        if (year == min.year && month == min.month)
+            lower_limit = min.day;
+
+        if (year == max.year && month == max.month)
+            upper_limit = max.day;
+
+        day = random_int8_t(lower_limit, upper_limit);
+    }
+    
+    rnglet_date output;
+    output.day = day;
+    output.month = month;
+    output.year = year;
+
+    return output;
+}

@@ -23,3 +23,13 @@ int8_t random_int8_t(const int8_t min, const int8_t max);
 int16_t random_int16_t(const int16_t min, const int16_t max);
 int32_t random_int32_t(const int32_t min, const int32_t max);
 int64_t random_int64_t(const int64_t min, const int64_t max);
+
+// Gimmick family
+typedef struct rnglet_date
+{
+    int32_t year;
+    int8_t day;
+    int8_t month;
+} rnglet_date;
+
+rnglet_date random_date(const rnglet_date min, const rnglet_date max);
